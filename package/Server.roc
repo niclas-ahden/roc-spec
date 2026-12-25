@@ -356,5 +356,5 @@ spawn_server! = |hooks, cmd, port| {
 probe! = |hooks, url| {
 	http_send! = hooks.http_send!
 
-	http_send!(Request.from_method(GET)->Request.with_uri(url))
+	http_send!(Request.from_method(GET) |> Request.with_uri(url))
 }
