@@ -157,7 +157,7 @@ Pg :: [].{
 					# here since the name has to travel into the query
 					# safely before the server could quote it.
 						.map(|t| "'${t.replace_each("'", "''")}'")
-						->Str.join_with(", ")
+						|> Str.join_with(", ")
 				"AND tablename NOT IN (${exclusion_list})"
 			}
 
