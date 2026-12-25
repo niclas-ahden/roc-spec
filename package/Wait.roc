@@ -93,9 +93,9 @@ Wait :: [].{
 		condition! = || {
 			request =
 				Request.from_method(GET)
-					->Request.with_uri(url)
-					->Request.with_headers(config.headers.map(|(name, value)| { name, value }))
-					->Request.with_timeout(TimeoutMilliseconds(config.request_timeout_ms))
+					|> Request.with_uri(url)
+					|> Request.with_headers(config.headers.map(|(name, value)| { name, value }))
+					|> Request.with_timeout(TimeoutMilliseconds(config.request_timeout_ms))
 
 			match http_send!(request) {
 				Ok(response) => {
