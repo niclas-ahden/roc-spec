@@ -19,7 +19,7 @@ Format :: [].{
 		str
 			.split_on("\n")
 			.map(|line| "    | ${line}")
-			->Str.join_with("\n")
+			|> Str.join_with("\n")
 
 	## Green checkmark for passing tests.
 	green_check : Str

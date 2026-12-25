@@ -189,9 +189,9 @@ TestEnvironment :: [].{
 
 		request =
 			Request.from_method(GET)
-				->Request.with_uri(url)
-				->Request.with_headers([{ name: "Host", value: authority }])
-				->Request.with_timeout(TimeoutMilliseconds(10000))
+				|> Request.with_uri(url)
+				|> Request.with_headers([{ name: "Host", value: authority }])
+				|> Request.with_timeout(TimeoutMilliseconds(10000))
 
 		response = http_send!(request)?
 		status = Response.status(response)
