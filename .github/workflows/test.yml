@@ -19,7 +19,7 @@ jobs:
   # examples spawn `roc` by name. The nightly legs below run them.
   test:
     name: Required
-    uses: niclas-ahden/roc-workflows/.github/workflows/test.yml@v3
+    uses: niclas-ahden/roc-workflows/.github/workflows/test.yml@v5
     with:
       examples: ''
     secrets:
@@ -27,15 +27,18 @@ jobs:
 
   roc-versions:
     name: 'Optional: look up Roc versions'
-    uses: niclas-ahden/roc-workflows/.github/workflows/resolve-versions.yml@v3
+    uses: niclas-ahden/roc-workflows/.github/workflows/resolve-versions.yml@v5
+    secrets:
+      RUNNER_STATUS_TOKEN: ${{ secrets.RUNNER_STATUS_TOKEN }}
 
   # Node for tests/server_fixtures/working_server.mjs. The PostgreSQL tests
   # skip themselves when initdb is not on the PATH.
   latest-roc:
     name: 'Optional: latest Roc'
     needs: roc-versions
-    uses: niclas-ahden/roc-workflows/.github/workflows/suite.yml@v3
+    uses: niclas-ahden/roc-workflows/.github/workflows/suite.yml@v5
     with:
+      mac: ${{ needs.roc-versions.outputs.mac }}
       roc: ${{ needs.roc-versions.outputs.nightly }}
       label: Tests
       opts: '["speed", "dev", "size", "interpreter"]'
