@@ -1,7 +1,7 @@
 app [main!] {
 	pf: platform "https://github.com/niclas-ahden/basic-cli/releases/download/0.33.0/Fq5bDZLSFweKhmVmrg3pQQykCJmvqZsmijkN9fLwARv2.tar.zst",
 	spec: "../package/main.roc",
-	pg: "https://github.com/niclas-ahden/roc-pg/releases/download/0.5.4/Gf5P1QxtUx2T4sW4yCsCNNV8hok8MGSsjEnvALAVJ3Yk.tar.zst",
+	pg: "https://github.com/niclas-ahden/roc-pg/releases/download/0.5.5/7KYcTm8vD1DGuyHvKYDA26E5Sj7rnY8gopdtvgqVW8pN.tar.zst",
 	db: "https://github.com/niclas-ahden/roc-database-url/releases/download/0.4.1/3tFBYWq9eBxjJe9FZJLbuQtUaFBrz3ykK2QDooeFM9Fy.tar.zst",
 }
 

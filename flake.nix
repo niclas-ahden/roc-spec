@@ -10,7 +10,7 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
     # The Roc compiler revision, keep the `?dir=src` at the end
-    roc-src.url = "github:roc-lang/roc/34a1cb187a9d767e2b4f487fa06269fedb60a60f?dir=src";
+    roc-src.url = "github:roc-lang/roc/23ebd0ab79719f589a42fc73aca69155209100a3?dir=src";
     roc-nix = {
       url = "github:niclas-ahden/roc-nix";
       inputs.nixpkgs.follows = "nixpkgs";
